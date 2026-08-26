@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinguaVibe — The Science of Binge-Watching to Fluency</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts for Editorial & Hand-drawn Feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pastel: {
+              cream: '#FAF7F2',
+              pink: '#FDE2E4',
+              rose: '#FFCAD4',
+              lavender: '#E2E2FF',
+              blue: '#D8F3DC',
+              mint: '#B7E4C7',
+              peach: '#FFE5D9',
+              yellow: '#FFF1C5',
+              dark: '#2B2D42',
+              purple: '#D8B4F8'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Outfit"', 'sans-serif'],
+            doodle: ['"Caveat"', 'cursive']
+          },
+          borderRadius: {
+            '4xl': '2rem',
+            '5xl': '2.5rem'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #2B2D42;
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    .paper-texture {
+      background-image: radial-gradient(#2b2d42 0.5px, transparent 0.5px);
+      background-size: 24px 24px;
+      opacity: 0.03;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .hand-drawn-border {
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+    }
+
+    .hand-drawn-box {
+      border: 2px solid #2B2D42;
+      box-shadow: 4px 4px 0px #2B2D42;
+    }
+
+    .hand-drawn-box-lg {
+      border: 3px solid #2B2D42;
+      box-shadow: 6px 6px 0px #2B2D42;
+    }
+
+    .soft-shadow {
+      box-shadow: 0 10px 30px -10px rgba(43, 45, 66, 0.08);
+    }
+
+    .sketch-underline {
+      position: relative;
+    }
+    .sketch-underline::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: #FFCAD4;
+      border-radius: 3px;
+      z-index: -1;
+      transform: rotate(-1deg);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFCAD4;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FDE2E4;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .animate-pulse-slow {
+      animation: pulseGlow 4s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="relative text-pastel-dark selection:bg-pastel-pink selection:text-pastel-dark">
+
+  <div class="paper-texture"></div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-pastel-cream/90 backdrop-blur-md border-b-2 border-pastel-dark/10 py-4 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <a href="#" class="flex items-center gap-3 group">
+        <span class="w-10 h-10 rounded-2xl bg-pastel-pink flex items-center justify-center border-2 border-pastel-dark group-hover:rotate-6 transition-transform">
+          <i class="fa-solid fa-wand-magic-sparkles text-pastel-dark text-lg"></i>
+        </span>
+        <div>
+          <span class="font-serif text-2xl font-bold tracking-tight block leading-none">LinguaVibe</span>
+          <span class="font-doodle text-sm text-pastel-dark/70 block">The Binge-Learning Edit</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wide">
+        <a href="#lab" class="hover:text-pink-600 transition-colors flex items-center gap-1">
+          <i class="fa-solid fa-play text-xs text-pink-400"></i> Video Lab
+        </a>
+        <a href="#brain" class="hover:text-purple-600 transition-colors flex items-center gap-1">
+          <i class="fa-solid fa-brain text-xs text-purple-400"></i> Dual Brain
+        </a>
+        <a href="#iceberg" class="hover:text-blue-600 transition-colors flex items-center gap-1">
+          <i class="fa-solid fa-layer-group text-xs text-blue-400"></i> Word Iceberg
+        </a>
+        <a href="#quiz" class="hover:text-amber-600 transition-colors flex items-center gap-1">
+          <i class="fa-solid fa-compass text-xs text-amber-400"></i> Your Match
+        </a>
+      </nav>
+
+      <button onclick="toggleResearchModal()" class="px-4 py-2 bg-pastel-yellow hover:bg-amber-200 border-2 border-pastel-dark rounded-full text-xs font-bold uppercase tracking-wider transition-all transform hover:-translate-y-0.5 shadow-[2px_2px_0px_#2B2D42]">
+        <i class="fa-solid fa-file-pdf mr-1"></i> Research Source
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-8 space-y-24">
+
+    <!-- HERO EDITORIAL SECTION -->
+    <section class="relative pt-6 pb-12">
+      <!-- Decorative Pastel Doodles -->
+      <div class="absolute top-0 right-10 text-pastel-purple opacity-40 -rotate-12 pointer-events-none hidden lg:block">
+        <svg width="120" height="120" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+          <path d="M10,50 Q25,20 50,50 T90,50" />
+          <path d="M20,60 Q35,30 60,60 T100,60" />
+        </svg>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pastel-pink border border-pastel-dark/20 text-xs font-bold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
+            Fresh Multilingual Science Edition
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-6xl font-bold leading-[1.15] tracking-tight">
+            Can <span class="sketch-underline italic font-normal">Subtitles</span> Supercharge How You Learn Words?
+          </h1>
+
+          <p class="text-lg text-pastel-dark/80 leading-relaxed max-w-2xl font-light">
+            Should you watch foreign shows with <b>Native Subtitles</b>, <b>Target Subtitles</b>, or raw <b>No Subtitles</b>? We turned real PhD research into a interactive visual guide for casual language lovers.
+          </p>
+
+          <div class="pt-2 flex flex-wrap gap-4 items-center">
+            <a href="#lab" class="px-8 py-4 bg-pastel-pink hover:bg-pink-200 text-pastel-dark font-bold rounded-2xl border-2 border-pastel-dark shadow-[4px_4px_0px_#2B2D42] transition-all transform hover:-translate-y-1 flex items-center gap-3">
+              <span>Test the Video Lab</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <span class="font-doodle text-2xl text-pastel-dark/70 rotate-3">
+              ✨ Based on Dr. Samira M. Edres' dissertation
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative">
+            <!-- Main Hero Card -->
+            <div class="bg-pastel-yellow p-6 sm:p-8 rounded-4xl hand-drawn-box-lg rotate-1 relative z-10">
+              <div class="flex justify-between items-start mb-6">
+                <span class="text-xs uppercase tracking-widest font-bold text-amber-900 bg-amber-200/80 px-3 py-1 rounded-full">Editorial Feature</span>
+                <i class="fa-solid fa-bookmark text-xl text-amber-800"></i>
+              </div>
+              
+              <div class="space-y-4">
+                <div class="p-4 bg-white/80 rounded-2xl border border-amber-900/10">
+                  <p class="font-doodle text-2xl text-amber-950 font-bold leading-snug">
+                    "Is watching TED Talks with subtitles better than raw listening?"
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold pt-2">
+                  <div class="p-3 bg-pastel-peach rounded-xl border border-pastel-dark/10">
+                    <span class="block text-lg">🚫</span>
+                    No Subs
+                  </div>
+                  <div class="p-3 bg-pastel-lavender rounded-xl border border-pastel-dark/10">
+                    <span class="block text-lg">🇬🇧</span>
+                    L2 English
+                  </div>
+                  <div class="p-3 bg-pastel-blue rounded-xl border border-pastel-dark/10">
+                    <span class="block text-lg">🇸🇵</span>
+                    L1 Native
+                  </div>
+                </div>
+
+                <p class="text-xs text-pastel-dark/70 text-center italic pt-2">
+                  Tested across 105 multilingual students studying academic English videos!
+                </p>
+              </div>
+            </div>
+
+            <!-- Decorative background sticky note -->
+            <div class="absolute -bottom-4 -left-4 w-full h-full bg-pastel-purple rounded-4xl hand-drawn-box -rotate-2 z-0"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE SUBTITLE VIDEO LAB -->
+    <section id="lab" class="scroll-mt-24 space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="font-doodle text-3xl text-pink-600 block">Interactive Experiment</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold">The Subtitle Simulator</h2>
+        <p class="text-pastel-dark/70 text-base">
+          Switch subtitle modes on this simulated TED Talk clip. Watch how your brain picks up new target vocabulary in real time!
+        </p>
+      </div>
+
+      <div class="bg-white p-6 sm:p-10 rounded-5xl hand-drawn-box-lg shadow-xl relative overflow-hidden">
+        
+        <!-- Controls Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b-2 border-dashed border-pastel-dark/15">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-pastel-dark/50 block">Select Subtitle Mode</span>
+            <h3 class="font-bold text-lg">Target Talk: "How Humans Adapt to Change"</h3>
+          </div>
+
+          <div class="flex flex-wrap gap-2" id="subtitle-buttons">
+            <button onclick="setSubtitleMode('none')" id="btn-none" class="sub-btn px-4 py-2.5 rounded-2xl border-2 border-pastel-dark font-semibold text-xs sm:text-sm transition-all bg-pastel-pink shadow-[2px_2px_0px_#2B2D42]">
+              🚫 No Subtitles
+            </button>
+            <button onclick="setSubtitleMode('l2')" id="btn-l2" class="sub-btn px-4 py-2.5 rounded-2xl border-2 border-pastel-dark font-semibold text-xs sm:text-sm transition-all bg-white hover:bg-pastel-lavender">
+              🇬🇧 English (L2) Subtitles
+            </button>
+            <button onclick="setSubtitleMode('l1')" id="btn-l1" class="sub-btn px-4 py-2.5 rounded-2xl border-2 border-pastel-dark font-semibold text-xs sm:text-sm transition-all bg-white hover:bg-pastel-blue">
+              🌐 Native Translation (L1)
+            </button>
+          </div>
+        </div>
+
+        <!-- Video Player Mockup -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <div class="lg:col-span-8">
+            <div class="relative bg-slate-900 rounded-3xl overflow-hidden aspect-video shadow-inner flex flex-col justify-between p-6 border-4 border-pastel-dark">
+              
+              <!-- Simulated Video Visual Content -->
+              <div class="flex justify-between items-center text-white/70 text-xs">
+                <span class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+                  TED Talk Clip #102
+                </span>
+                <span class="font-mono bg-black/40 px-3 py-1 rounded-full">01:14 / 03:00</span>
+              </div>
+
+              <!-- Center Graphic Speaker -->
+              <div class="my-auto text-center space-y-3">
+                <div class="w-20 h-20 mx-auto rounded-full bg-pastel-yellow border-2 border-white flex items-center justify-center text-3xl shadow-lg animate-bounce">
+                  🗣️
+                </div>
+                <div class="text-white/90 text-sm font-light italic">
+                  Speaker: Dr. Maya Lin (Environmental Specialist)
+                </div>
+              </div>
+
+              <!-- Subtitle Overlay Container -->
+              <div class="bg-black/85 text-white px-6 py-4 rounded-2xl text-center min-h-[76px] flex items-center justify-center border border-white/10 transition-all">
+                <p id="subtitle-text" class="text-base sm:text-lg font-medium tracking-wide">
+                  <!-- JS populates line based on audio playback simulation -->
+                </p>
+              </div>
+            </div>
+
+            <!-- Player Toolbar -->
+            <div class="mt-4 flex items-center justify-between px-2">
+              <button onclick="triggerNextLine()" class="text-xs font-bold text-pastel-dark/80 hover:text-pink-600 flex items-center gap-2 bg-pastel-cream px-4 py-2 rounded-xl border border-pastel-dark/20">
+                <i class="fa-solid fa-forward"></i> Advance Dialogue Line
+              </button>
+
+              <div class="text-xs text-pastel-dark/60 font-doodle text-base">
+                💡 Target words highlighted in pastel yellow!
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-Time Recall Test Side Panel -->
+          <div class="lg:col-span-4 bg-pastel-cream p-6 rounded-3xl hand-drawn-box space-y-5">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-base flex items-center gap-2">
+                <i class="fa-solid fa-clipboard-check text-pink-500"></i> Word Check
+              </h4>
+              <span class="text-xs bg-pastel-yellow px-2.5 py-1 rounded-full font-bold">Live Test</span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-3 bg-white rounded-2xl border border-pastel-dark/10">
+                <span class="text-xs uppercase font-bold text-pastel-dark/50 block">Active Target Word</span>
+                <span id="active-target-word" class="font-serif text-2xl font-bold text-pink-600">adapt</span>
+              </div>
+
+              <div class="space-y-2">
+                <label class="text-xs font-semibold block">Form Recognition Test:</label>
+                <p class="text-xs text-pastel-dark/70">Did you recognize this word in the video stream?</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="answerFormTest(true)" class="py-2 bg-emerald-100 hover:bg-emerald-200 border border-emerald-400 rounded-xl text-xs font-bold text-emerald-900">
+                    👍 Yes, I saw/heard it
+                  </button>
+                  <button onclick="answerFormTest(false)" class="py-2 bg-rose-100 hover:bg-rose-200 border border-rose-400 rounded-xl text-xs font-bold text-rose-900">
+                    🤔 Not sure
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-2 border-t border-dashed border-pastel-dark/15">
+                <label class="text-xs font-semibold block">Meaning Recall Test:</label>
+                <p class="text-xs text-pastel-dark/70">What does <span class="font-bold text-pink-600 font-serif">"adapt"</span> mean?</p>
+                
+                <div id="meaning-options" class="space-y-2">
+                  <!-- Generated by JS -->
+                </div>
+              </div>
+
+              <div id="feedback-box" class="hidden p-3 rounded-xl text-xs font-medium text-center"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE DUAL-CODING BRAIN -->
+    <section id="brain" class="scroll-mt-24 space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-5 space-y-6">
+          <span class="font-doodle text-3xl text-purple-600 block">Cognitive Science Simplified</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold leading-tight">
+            How Your Brain Multi-Tasks Video Input
+          </h2>
+          <p class="text-pastel-dark/80 text-base leading-relaxed">
+            According to Allan Paivio's <b>Dual Coding Theory (DCT)</b> and Richard Mayer's <b>Cognitive Theory of Multimedia Learning (CTML)</b>, your brain has two separate highways for processing information:
+          </p>
+
+          <div class="space-y-4">
+            <div class="p-4 bg-pastel-lavender/60 rounded-2xl border-2 border-pastel-dark flex items-start gap-4">
+              <span class="p-3 bg-white rounded-xl text-2xl border border-pastel-dark">👂</span>
+              <div>
+                <h4 class="font-bold text-sm">1. Auditory Channel</h4>
+                <p class="text-xs text-pastel-dark/80 mt-1">
+                  Processes spoken speech, accents, pitch, and natural intonation from the video audio track.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-4 bg-pastel-pink/60 rounded-2xl border-2 border-pastel-dark flex items-start gap-4">
+              <span class="p-3 bg-white rounded-xl text-2xl border border-pastel-dark">👁️</span>
+              <div>
+                <h4 class="font-bold text-sm">2. Visual Channel</h4>
+                <p class="text-xs text-pastel-dark/80 mt-1">
+                  Processes speaker gestures, context imagery, and on-screen subtitle text.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="bg-pastel-yellow/40 p-6 sm:p-8 rounded-5xl hand-drawn-box-lg space-y-6">
+            <div class="flex justify-between items-center">
+              <h3 class="font-bold text-lg font-serif">Interactive Brain Highway</h3>
+              <span class="text-xs font-bold uppercase bg-white px-3 py-1 rounded-full border border-pastel-dark">Click channels below</span>
+            </div>
+
+            <!-- Brain Channel Interactive Diagram -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+              
+              <button onclick="selectBrainChannel('audio')" id="channel-audio" class="channel-btn p-5 bg-white rounded-3xl border-2 border-pastel-dark transition-all shadow-[4px_4px_0px_#2B2D42]">
+                <div class="text-3xl mb-2">🎧</div>
+                <span class="font-bold text-sm block">Audio Stream</span>
+                <span class="text-[11px] text-pastel-dark/60">Spoken Words</span>
+              </button>
+
+              <button onclick="selectBrainChannel('subtitle')" id="channel-subtitle" class="channel-btn p-5 bg-pastel-lavender rounded-3xl border-2 border-pastel-dark transition-all shadow-[4px_4px_0px_#2B2D42]">
+                <div class="text-3xl mb-2">💬</div>
+                <span class="font-bold text-sm block">Subtitle Text</span>
+                <span class="text-[11px] text-pastel-dark/60">Visual Words</span>
+              </button>
+
+              <button onclick="selectBrainChannel('visual')" id="channel-visual" class="channel-btn p-5 bg-white rounded-3xl border-2 border-pastel-dark transition-all shadow-[4px_4px_0px_#2B2D42]">
+                <div class="text-3xl mb-2">🎬</div>
+                <span class="font-bold text-sm block">Video Scene</span>
+                <span class="text-[11px] text-pastel-dark/60">Gestures & Imagery</span>
+              </button>
+
+            </div>
+
+            <!-- Dynamic Channel Explanation Card -->
+            <div id="channel-explanation" class="p-6 bg-white rounded-3xl border-2 border-pastel-dark space-y-3 min-h-[140px] flex flex-col justify-center">
+              <!-- JS Populated -->
+            </div>
+
+            <div class="p-4 bg-pastel-peach/80 rounded-2xl border border-amber-900/10 flex items-center gap-3">
+              <i class="fa-solid fa-triangle-exclamation text-amber-700 text-lg"></i>
+              <p class="text-xs text-amber-950">
+                <b>Watch out for Redundancy Effect:</b> If subtitles are too cluttered or mismatched, your visual channel can suffer cognitive overload!
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: THE VOCABULARY ICEBERG (BREADTH VS DEPTH) -->
+    <section id="iceberg" class="scroll-mt-24 space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="font-doodle text-3xl text-emerald-600 block">Understanding Lexical Knowledge</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold">The Vocabulary Iceberg</h2>
+        <p class="text-pastel-dark/70 text-base">
+          "Knowing a word" isn't just a yes or no question! Vocabulary has both <b>Breadth</b> (how many words you know) and <b>Depth</b> (how deeply you master them).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Graphic Visual Iceberg Card -->
+        <div class="lg:col-span-6 bg-pastel-mint/30 p-8 rounded-5xl hand-drawn-box-lg flex flex-col justify-between relative overflow-hidden">
+          
+          <div class="space-y-4">
+            <span class="px-3 py-1 bg-pastel-mint text-emerald-950 font-bold text-xs rounded-full border border-pastel-dark/20 uppercase tracking-wider">
+              Visual Lexical Model
+            </span>
+            <h3 class="font-serif text-2xl font-bold">Submerged Levels of Word Knowledge</h3>
+          </div>
+
+          <!-- Iceberg Stack -->
+          <div class="my-8 space-y-3">
+            
+            <!-- Tip of Iceberg (Breadth) -->
+            <div class="p-4 bg-sky-100 rounded-2xl border-2 border-pastel-dark transform transition-transform hover:scale-[1.02] shadow-[3px_3px_0px_#2B2D42]">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-sm text-sky-950">1. Vocabulary Breadth (Size)</span>
+                <span class="text-xs font-mono bg-sky-200 px-2 py-0.5 rounded-full">Top 3,000 Words</span>
+              </div>
+              <p class="text-xs text-sky-900/80 mt-1">Superficial knowledge. You've encountered the word in dictionary lists or basic reading.</p>
+            </div>
+
+            <!-- Mid Water (Form Recognition) -->
+            <div class="p-4 bg-indigo-100 rounded-2xl border-2 border-pastel-dark transform transition-transform hover:scale-[1.02] shadow-[3px_3px_0px_#2B2D42] ml-4">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-sm text-indigo-950">2. Form Recognition (Receptive Depth)</span>
+                <span class="text-xs font-mono bg-indigo-200 px-2 py-0.5 rounded-full">Subtitles help here!</span>
+              </div>
+              <p class="text-xs text-indigo-900/80 mt-1">You instantly spot the word when written down or spoken aloud in a video clip.</p>
+            </div>
+
+            <!-- Deep Ocean (Meaning Recall) -->
+            <div class="p-4 bg-purple-100 rounded-2xl border-2 border-pastel-dark transform transition-transform hover:scale-[1.02] shadow-[3px_3px_0px_#2B2D42] ml-8">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-sm text-purple-950">3. Meaning Recall (Productive Depth)</span>
+                <span class="text-xs font-mono bg-purple-200 px-2 py-0.5 rounded-full">Deep Mastery</span>
+              </div>
+              <p class="text-xs text-purple-900/80 mt-1">You can pull the exact meaning out of your memory and express it in your own speaking or writing.</p>
+            </div>
+
+          </div>
+
+          <p class="text-xs text-center text-pastel-dark/60 italic font-doodle text-base">
+            🌊 In Dr. Edres' study, subtitle conditions were tested specifically against Form Recognition & Meaning Recall!
+          </p>
+
+        </div>
+
+        <!-- Interactive Card Flipper / Deep Dive -->
+        <div class="lg:col-span-6 bg-white p-8 rounded-5xl hand-drawn-box-lg flex flex-col justify-between space-y-6">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="font-serif text-2xl font-bold">Interactive Word Inspector</h3>
+              <span class="text-xs text-pastel-dark/50">Click items to inspect</span>
+            </div>
+
+            <!-- Word Cards Tabs -->
+            <div class="grid grid-cols-3 gap-2 mb-6">
+              <button onclick="inspectWord('acquire')" id="tab-acquire" class="word-tab py-2 px-3 rounded-xl border-2 border-pastel-dark font-bold text-xs bg-pastel-yellow">
+                acquire
+              </button>
+              <button onclick="inspectWord('abruptly')" id="tab-abruptly" class="word-tab py-2 px-3 rounded-xl border-2 border-pastel-dark font-bold text-xs bg-white">
+                abruptly
+              </button>
+              <button onclick="inspectWord('proclaim')" id="tab-proclaim" class="word-tab py-2 px-3 rounded-xl border-2 border-pastel-dark font-bold text-xs bg-white">
+                proclaim
+              </button>
+            </div>
+
+            <!-- Inspector Panel -->
+            <div id="inspector-panel" class="p-6 bg-pastel-cream rounded-3xl border-2 border-pastel-dark space-y-4">
+              <!-- JS Populated -->
+            </div>
+          </div>
+
+          <div class="p-4 bg-pastel-rose/50 rounded-2xl border border-pastel-dark/20 text-xs text-pastel-dark/80">
+            <b>Key Study Insight:</b> Having a larger initial <i>Vocabulary Size</i> gave learners a strong advantage across both subtitle and non-subtitle video viewing!
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: SUBTITLE MATCH QUIZ FOR CASUAL LEARNERS -->
+    <section id="quiz" class="scroll-mt-24 space-y-8">
+      <div class="bg-pastel-lavender/40 p-8 sm:p-12 rounded-5xl hand-drawn-box-lg space-y-8">
+        
+        <div class="text-center max-w-xl mx-auto space-y-2">
+          <span class="font-doodle text-3xl text-indigo-600 block">Personalized Recommendation</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold">What's Your Binge-Watching Style?</h2>
+          <p class="text-xs sm:text-sm text-pastel-dark/70">
+            Answer 3 quick casual questions to get your ideal subtitle setup based on pedagogical research!
+          </p>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="max-w-2xl mx-auto bg-white p-6 sm:p-8 rounded-4xl hand-drawn-box space-y-6">
+          
+          <!-- Step 1 -->
+          <div id="quiz-step-1" class="quiz-step space-y-4">
+            <div class="flex justify-between items-center text-xs font-bold text-pastel-dark/50">
+              <span>QUESTION 1 OF 3</span>
+              <span>33%</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold">How comfortable are you listening to fast native English videos?</h3>
+            
+            <div class="space-y-2">
+              <button onclick="answerQuiz(1, 'beginner')" class="w-full text-left p-4 rounded-2xl border-2 border-pastel-dark hover:bg-pastel-pink transition-all text-sm font-medium">
+                🌱 I struggle to catch full spoken sentences without pausing.
+              </button>
+              <button onclick="answerQuiz(1, 'intermediate')" class="w-full text-left p-4 rounded-2xl border-2 border-pastel-dark hover:bg-pastel-yellow transition-all text-sm font-medium">
+                🌾 I get the main ideas, but lose track when specialized academic words show up.
+              </button>
+              <button onclick="answerQuiz(1, 'advanced')" class="w-full text-left p-4 rounded-2xl border-2 border-pastel-dark hover:bg-pastel-mint transition-all text-sm font-medium">
+                🌳 I understand almost everything smoothly.
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div id="quiz-step-2" class="quiz-step hidden space-y-4">
+            <div class="flex justify-between items-center text-xs font-bold text-pastel-dark/50">
+              <span>QUESTION 2 OF 3</span>
+              <span>66%</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold">What is your main target for watching videos?</h3>
+            
+            <div class="space-y-2">
+              <button onclick="answerQuiz(2, 'incidental')" class="w-full text-left p-4 rounded-2xl border-2 border-pastel-dark hover:bg-pastel-lavender transition-all text-sm font-medium">
+                🍿 Casual enjoyment & incidental word learning while relaxing.
+              </button>
+              <button onclick="answerQuiz(2, 'academic')" class="w-full text-left p-4 rounded-2xl border-2 border-pastel-dark hover:bg-pastel-peach transition-all text-sm font-medium">
+                🎓 Preparing for university classes, tests, or academic lectures.
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div id="quiz-step-3" class="quiz-step hidden space-y-4">
+            <div class="flex justify-between items-center text-xs font-bold text-pastel-dark/50">
+              <span>QUESTION 3 OF 3</span>
+              <span>100%</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold">How do you usually deal with unknown words on screen?</h3>
+            
+            <div class="space-y-2">
+              <button onclick="answerQuiz(3, 'translate')" class="w-full text-left p-4 rounded-2xl border-2 border-pastel-dark hover:bg-pastel-blue transition-all text-sm font-medium">
+                📖 I prefer seeing my native translation immediately so I don't feel lost.
+              </button>
+              <button onclick="answerQuiz(3, 'context')" class="w-full text-left p-4 rounded-2xl border-2 border-pastel-dark hover:bg-pastel-rose transition-all text-sm font-medium">
+                🔎 I like connecting the written English word to the audio context.
+              </button>
+            </div>
+          </div>
+
+          <!-- Result Screen -->
+          <div id="quiz-result" class="hidden space-y-6 text-center">
+            <div id="result-badge" class="inline-block px-4 py-1.5 rounded-full font-bold text-xs border border-pastel-dark uppercase"></div>
+            
+            <h3 id="result-title" class="font-serif text-2xl font-bold"></h3>
+            
+            <p id="result-desc" class="text-sm text-pastel-dark/80 leading-relaxed max-w-lg mx-auto"></p>
+
+            <div class="p-4 bg-pastel-cream rounded-2xl border-2 border-pastel-dark text-left space-y-2 text-xs">
+              <span class="font-bold uppercase tracking-wider text-pink-600 block">💡 Research Strategy Tip</span>
+              <p id="result-tip" class="text-pastel-dark/80"></p>
+            </div>
+
+            <button onclick="resetQuiz()" class="px-6 py-2.5 bg-pastel-dark text-white rounded-2xl font-bold text-xs uppercase tracking-wider hover:bg-slate-800 transition-all">
+              <i class="fa-solid fa-rotate-left mr-1"></i> Retake Style Quiz
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5: DISSERTATION SUMMARY CARDS -->
+    <section class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-pastel-dark/10 pb-6">
+        <div>
+          <span class="font-doodle text-2xl text-amber-700 block">Research Breakdown</span>
+          <h2 class="font-serif text-3xl font-bold">4 Key Takeaways From the Dissertation</h2>
+        </div>
+        <span class="text-xs text-pastel-dark/60 italic">Study Sample: 105 Libyan EFL Intermediate Students</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Card 1 -->
+        <div class="bg-pastel-pink/50 p-6 rounded-4xl hand-drawn-box space-y-3 relative">
+          <span class="w-8 h-8 rounded-full bg-pastel-pink border-2 border-pastel-dark flex items-center justify-center font-bold text-xs">01</span>
+          <h3 class="font-bold text-base font-serif">Vocabulary Size Matters Most</h3>
+          <p class="text-xs text-pastel-dark/80 leading-relaxed">
+            Prior word size (measured via Nation's VLT test) was the strongest predictor of how well learners recognized forms and recalled meanings after video viewing.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-pastel-yellow/50 p-6 rounded-4xl hand-drawn-box space-y-3 relative">
+          <span class="w-8 h-8 rounded-full bg-pastel-yellow border-2 border-pastel-dark flex items-center justify-center font-bold text-xs">02</span>
+          <h3 class="font-bold text-base font-serif">Form vs. Meaning Split</h3>
+          <p class="text-xs text-pastel-dark/80 leading-relaxed">
+            Recognizing the <i>spelling/form</i> of a word on screen happens faster than fully <i>recalling its deep meaning</i> without dictionary support.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-pastel-lavender/50 p-6 rounded-4xl hand-drawn-box space-y-3 relative">
+          <span class="w-8 h-8 rounded-full bg-pastel-lavender border-2 border-pastel-dark flex items-center justify-center font-bold text-xs">03</span>
+          <h3 class="font-bold text-base font-serif">Subtitles Aren't Magic Bullets</h3>
+          <p class="text-xs text-pastel-dark/80 leading-relaxed">
+            A single viewing of a subtitled clip offers incidental exposure, but deep vocabulary acquisition requires repeated viewings or guided tasks.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-pastel-mint/50 p-6 rounded-4xl hand-drawn-box space-y-3 relative">
+          <span class="w-8 h-8 rounded-full bg-pastel-mint border-2 border-pastel-dark flex items-center justify-center font-bold text-xs">04</span>
+          <h3 class="font-bold text-base font-serif">L1 vs. L2 Subtitle Nuance</h3>
+          <p class="text-xs text-pastel-dark/80 leading-relaxed">
+            L2 subtitles strengthen visual word recognition, while L1 subtitles offer quick comprehension bridges for low-intermediate learners.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-20 border-t-2 border-pastel-dark/10 bg-pastel-cream py-12 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <div>
+        <div class="flex items-center justify-center sm:justify-start gap-2">
+          <span class="font-serif font-bold text-xl">LinguaVibe</span>
+          <span class="text-xs bg-pastel-pink px-2 py-0.5 rounded-md border border-pastel-dark font-mono">Academic Editorial</span>
+        </div>
+        <p class="text-xs text-pastel-dark/60 mt-2 max-w-md">
+          Designed for casual language enthusiasts. Based on dissertation research by <b>Samira M. Edres, Ph.D.</b> (Washington State University, 2023).
+        </p>
+      </div>
+
+      <div class="flex items-center gap-4 text-xs font-bold">
+        <button onclick="toggleResearchModal()" class="text-pastel-dark hover:underline">
+          Citation & Reference
+        </button>
+        <span>•</span>
+        <a href="#lab" class="text-pastel-dark hover:underline">Video Simulator</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- RESEARCH CITATION MODAL -->
+  <div id="research-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="bg-white max-w-2xl w-full p-8 rounded-5xl hand-drawn-box-lg space-y-6 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="toggleResearchModal()" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-pastel-pink border-2 border-pastel-dark flex items-center justify-center font-bold hover:rotate-90 transition-transform">
+        ✕
+      </button>
+
+      <span class="text-xs font-bold uppercase tracking-widest text-pink-600 bg-pastel-pink/50 px-3 py-1 rounded-full border border-pastel-dark/20">Academic Citation</span>
+      
+      <h3 class="font-serif text-2xl font-bold">Investigating the Effects of Using Subtitles on Enhancing Multilingual Learners' Vocabulary Knowledge</h3>
+
+      <div class="space-y-2 text-xs text-pastel-dark/80 bg-pastel-cream p-4 rounded-2xl border border-pastel-dark/10 font-mono">
+        <p><b>Author:</b> Samira M. Edres, Ph.D.</p>
+        <p><b>Institution:</b> Washington State University (Department of Teaching and Learning)</p>
+        <p><b>Year:</b> December 2023</p>
+        <p><b>Committee:</b> Yuliya Ardasheva, Ph.D. (Co-Chair), Thomas Salsbury, Ph.D. (Co-Chair), Shenghai Dai, Ph.D.</p>
+      </div>
+
+      <div class="space-y-2 text-xs text-pastel-dark/80">
+        <h4 class="font-bold text-sm text-pastel-dark">Abstract Context Summary:</h4>
+        <p class="leading-relaxed">
+          This experimental study examined the effects of three subtitle conditions (No subtitles, L2 English subtitles, L1 Arabic subtitles) on English vocabulary learning (Form Recognition and Meaning Recall) from TED Talks videos among 105 intermediate Libyan English language learners, controlling for vocabulary size and initial word knowledge.
+        </p>
+      </div>
+
+      <div class="text-right">
+        <button onclick="toggleResearchModal()" class="px-6 py-2.5 bg-pastel-yellow border-2 border-pastel-dark font-bold text-xs rounded-2xl shadow-[2px_2px_0px_#2B2D42]">
+          Close Reference Window
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC & INTERACTION -->
+  <script>
+    // --- VIDEO SUBTITLE SIMULATOR DATA ---
+    const dialogueLines = [
+      {
+        id: 1,
+        targetWord: "adapt",
+        audioText: "In order to survive changing environments, organisms must adapt efficiently.",
+        l2Text: "In order to survive changing environments, organisms must <mark class='bg-pastel-yellow px-1 rounded font-bold text-pink-700'>adapt</mark> efficiently.",
+        l1Text: "من أجل البقاء في البيئات المتغيرة، يجب على الكائنات الحية <mark class='bg-pastel-yellow px-1 rounded font-bold text-pink-700'>التكيف</mark> بفعالية.",
+        meaningCorrect: "To change behavior or traits to suit new conditions",
+        meaningOptions: [
+          "To change behavior or traits to suit new conditions",
+          "To reject external changes and stay identical",
+          "To speak loudly in front of a crowd"
+        ]
+      },
+      {
+        id: 2,
+        targetWord: "acquire",
+        audioText: "Multilingual learners acquire new academic words through regular exposure.",
+        l2Text: "Multilingual learners <mark class='bg-pastel-yellow px-1 rounded font-bold text-pink-700'>acquire</mark> new academic words through regular exposure.",
+        l1Text: "يكتسب المتعلمون متعددوا اللغات كلمات أكاديمية جديدة من خلال التعرض المنتظم.",
+        meaningCorrect: "To gain or learn something over time",
+        meaningOptions: [
+          "To gain or learn something over time",
+          "To forget completely after a test",
+          "To write down using a pen"
+        ]
+      },
+      {
+        id: 3,
+        targetWord: "proclaim",
+        audioText: "Researchers proclaim that visual cues assist listening comprehension.",
+        l2Text: "Researchers <mark class='bg-pastel-yellow px-1 rounded font-bold text-pink-700'>proclaim</mark> that visual cues assist listening comprehension.",
+        l1Text: "يعلن الباحثون أن الإشارات البصرية تساعد في الفهم السمعي.",
+        meaningCorrect: "To declare or announce publicly and officially",
+        meaningOptions: [
+          "To declare or announce publicly and officially",
+          "To whisper quietly in secret",
+          "To measure using a ruler"
+        ]
+      }
+    ];
+
+    let currentLineIndex = 0;
+    let currentSubtitleMode = 'none';
+
+    function setSubtitleMode(mode) {
+      currentSubtitleMode = mode;
+      
+      // Update Button Styles
+      document.querySelectorAll('.sub-btn').forEach(btn => {
+        btn.classList.remove('bg-pastel-pink', 'bg-pastel-lavender', 'bg-pastel-blue', 'shadow-[2px_2px_0px_#2B2D42]');
+        btn.classList.add('bg-white');
+      });
+
+      const activeBtn = document.getElementById(`btn-${mode}`);
+      if (mode === 'none') activeBtn.classList.add('bg-pastel-pink', 'shadow-[2px_2px_0px_#2B2D42]');
+      if (mode === 'l2') activeBtn.classList.add('bg-pastel-lavender', 'shadow-[2px_2px_0px_#2B2D42]');
+      if (mode === 'l1') activeBtn.classList.add('bg-pastel-blue', 'shadow-[2px_2px_0px_#2B2D42]');
+
+      updateVideoDisplay();
+    }
+
+    function updateVideoDisplay() {
+      const line = dialogueLines[currentLineIndex];
+      const textElem = document.getElementById('subtitle-text');
+
+      if (currentSubtitleMode === 'none') {
+        textElem.innerHTML = `<span class="italic text-white/50"><i class="fa-solid fa-volume-high mr-2"></i> [Audio only speaking: "${line.audioText}"]</span>`;
+      } else if (currentSubtitleMode === 'l2') {
+        textElem.innerHTML = `🇬🇧 ${line.l2Text}`;
+      } else if (currentSubtitleMode === 'l1') {
+        textElem.innerHTML = `🌐 ${line.l1Text}`;
+      }
+
+      // Update Side Panel
+      document.getElementById('active-target-word').innerText = line.targetWord;
+      
+      const optionsContainer = document.getElementById('meaning-options');
+      optionsContainer.innerHTML = '';
+
+      line.meaningOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left p-2.5 bg-white hover:bg-pastel-yellow/60 border border-pastel-dark/15 rounded-xl text-xs font-medium transition-all";
+        btn.innerText = opt;
+        btn.onclick = () => answerMeaningTest(opt === line.meaningCorrect);
+        optionsContainer.appendChild(btn);
+      });
+
+      // Clear feedback
+      const feedback = document.getElementById('feedback-box');
+      feedback.className = "hidden p-3 rounded-xl text-xs font-medium text-center";
+    }
+
+    function triggerNextLine() {
+      currentLineIndex = (currentLineIndex + 1) % dialogueLines.length;
+      updateVideoDisplay();
+    }
+
+    function answerFormTest(recognized) {
+      const feedback = document.getElementById('feedback-box');
+      feedback.classList.remove('hidden', 'bg-emerald-100', 'bg-rose-100', 'text-emerald-900', 'text-rose-900');
+      
+      if (recognized) {
+        feedback.classList.add('bg-emerald-100', 'text-emerald-900');
+        feedback.innerHTML = "✨ <b>Form Recognition Logged!</b> Subtitles make noticing written spelling easier.";
+      } else {
+        feedback.classList.add('bg-rose-100', 'text-rose-900');
+        feedback.innerHTML = "💡 No worries! In raw audio streams, word boundaries can blur without subtitles.";
+      }
+    }
+
+    function answerMeaningTest(isCorrect) {
+      const feedback = document.getElementById('feedback-box');
+      feedback.classList.remove('hidden', 'bg-emerald-100', 'bg-rose-100', 'text-emerald-900', 'text-rose-900');
+
+      if (isCorrect) {
+        feedback.classList.add('bg-emerald-100', 'text-emerald-900');
+        feedback.innerHTML = "🎉 <b>Spot on!</b> You correctly recalled the target word meaning.";
+      } else {
+        feedback.classList.add('bg-rose-100', 'text-rose-900');
+        feedback.innerHTML = "❌ Not quite! Notice how recognizing a word's shape is easier than recalling its full definition.";
+      }
+    }
+
+    // --- DUAL CODING BRAIN DIAGRAM LOGIC ---
+    const brainData = {
+      audio: {
+        title: "Auditory Channel (Ears)",
+        icon: "🎧",
+        desc: "Handles spoken pronunciations, accents, and vocal cadences. Helps build phonological awareness so you know what a word sounds like in real conversation."
+      },
+      subtitle: {
+        title: "Visual Subtitle Stream (Eyes)",
+        icon: "💬",
+        desc: "Provides orthographic representation (spelling & form). Connecting spoken sound directly to visual text builds rapid form recognition."
+      },
+      visual: {
+        title: "Video Scene Context (Mind)",
+        icon: "🎬",
+        desc: "Speaker gestures, diagrams, and visual storytelling give semantic clues to what unknown academic words mean without needing a dictionary."
+      }
+    };
+
+    function selectBrainChannel(key) {
+      document.querySelectorAll('.channel-btn').forEach(btn => {
+        btn.classList.remove('scale-105', 'bg-pastel-yellow');
+      });
+
+      const selected = document.getElementById(`channel-${key}`);
+      if (selected) selected.classList.add('scale-105', 'bg-pastel-yellow');
+
+      const info = brainData[key];
+      const box = document.getElementById('channel-explanation');
+      box.innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">${info.icon}</span>
+          <div>
+            <h4 class="font-bold text-base font-serif">${info.title}</h4>
+            <p class="text-xs text-pastel-dark/80 mt-1">${info.desc}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- VOCABULARY INSPECTOR DATA ---
+    const wordData = {
+      acquire: {
+        word: "acquire",
+        partOfSpeech: "verb",
+        level: "K2 / General Service List",
+        form: "a-c-q-u-i-r-e",
+        meaning: "To come into possession or ownership of; to gain knowledge/skill through experience.",
+        example: "Students acquire academic vocabulary through repeated subtitled viewing."
+      },
+      abruptly: {
+        word: "abruptly",
+        partOfSpeech: "adverb",
+        level: "Academic Word List (AWL)",
+        form: "a-b-r-u-p-t-l-y",
+        meaning: "Suddenly and unexpectedly, without prior warning.",
+        example: "The speaker paused abruptly to highlight an important point."
+      },
+      proclaim: {
+        word: "proclaim",
+        partOfSpeech: "verb",
+        level: "3,000 Frequency Level",
+        form: "p-r-o-c-l-a-i-m",
+        meaning: "To announce officially or publicly in an explicit manner.",
+        example: "Researchers proclaim that multi-modal learning strengthens memory."
+      }
+    };
+
+    function inspectWord(key) {
+      document.querySelectorAll('.word-tab').forEach(tab => {
+        tab.classList.remove('bg-pastel-yellow');
+        tab.classList.add('bg-white');
+      });
+
+      const activeTab = document.getElementById(`tab-${key}`);
+      if (activeTab) activeTab.classList.add('bg-pastel-yellow');
+
+      const item = wordData[key];
+      const panel = document.getElementById('inspector-panel');
+
+      panel.innerHTML = `
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="text-[10px] font-mono bg-pastel-pink px-2.5 py-0.5 rounded-full uppercase border border-pastel-dark/20 font-bold">${item.partOfSpeech}</span>
+            <h4 class="font-serif text-3xl font-bold text-pink-600 mt-1">${item.word}</h4>
+          </div>
+          <span class="text-xs bg-white px-2.5 py-1 rounded-xl border border-pastel-dark/20 font-medium">${item.level}</span>
+        </div>
+
+        <div class="space-y-2 pt-2 text-xs">
+          <div>
+            <span class="font-bold text-pastel-dark/60 block uppercase text-[10px]">Orthographic Form:</span>
+            <span class="font-mono bg-white px-2 py-1 rounded-md border border-pastel-dark/10 block">${item.form}</span>
+          </div>
+
+          <div>
+            <span class="font-bold text-pastel-dark/60 block uppercase text-[10px]">Deep Meaning:</span>
+            <p class="text-pastel-dark/90 leading-relaxed font-medium">${item.meaning}</p>
+          </div>
+
+          <div class="p-3 bg-white/70 rounded-xl border border-pastel-dark/10 italic text-pastel-dark/80">
+            "${item.example}"
+          </div>
+        </div>
+      `;
+    }
+
+    // --- SUBTITLE STYLE QUIZ LOGIC ---
+    let quizAnswers = {};
+
+    function answerQuiz(step, val) {
+      quizAnswers[step] = val;
+
+      document.getElementById(`quiz-step-${step}`).classList.add('hidden');
+
+      if (step < 3) {
+        document.getElementById(`quiz-step-${step + 1}`).classList.remove('hidden');
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      document.getElementById('quiz-result').classList.remove('hidden');
+
+      const badge = document.getElementById('result-badge');
+      const title = document.getElementById('result-title');
+      const desc = document.getElementById('result-desc');
+      const tip = document.getElementById('result-tip');
+
+      if (quizAnswers[1] === 'beginner' || quizAnswers[3] === 'translate') {
+        badge.className = "inline-block px-4 py-1.5 rounded-full font-bold text-xs border border-pastel-dark uppercase bg-pastel-blue text-slate-900";
+        badge.innerText = "Recommended: Native L1 Subtitles";
+        title.innerText = "The Bridging Explorer";
+        desc.innerText = "Because catching native speech rate is challenging, native language subtitles help keep your cognitive load manageable so you don't miss the plot.";
+        tip.innerText = "Use L1 subtitles to enjoy the clip first, then attempt a re-watch with L2 subtitles or raw audio once you know the main story!";
+      } else if (quizAnswers[1] === 'intermediate' || quizAnswers[3] === 'context') {
+        badge.className = "inline-block px-4 py-1.5 rounded-full font-bold text-xs border border-pastel-dark uppercase bg-pastel-lavender text-indigo-900";
+        badge.innerText = "Recommended: Target L2 Subtitles";
+        title.innerText = "The Dual-Coder";
+        desc.innerText = "Watching in English audio + English subtitles creates the ideal environment for Form Recognition—linking written spelling to spoken speech!";
+        tip.innerText = "When encountering new academic words, notice their written form on screen. Pause briefly if you want to look up deep definitions.";
+      } else {
+        badge.className = "inline-block px-4 py-1.5 rounded-full font-bold text-xs border border-pastel-dark uppercase bg-pastel-mint text-emerald-900";
+        badge.innerText = "Recommended: Raw Audio / Mixed Challenge";
+        title.innerText = "The Immersion Purist";
+        desc.innerText = "Your vocabulary size gives you a great cushion! Try watching without subtitles first to force your brain into active listening comprehension.";
+        tip.innerText = "Turn on English captions only on second viewings to verify technical or low-frequency words you might have missed!";
+      }
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-step-2').classList.add('hidden');
+      document.getElementById('quiz-step-3').classList.add('hidden');
+      document.getElementById('quiz-step-1').classList.remove('hidden');
+    }
+
+    // --- MODAL TOGGLE ---
+    function toggleResearchModal() {
+      const modal = document.getElementById('research-modal');
+      if (modal.classList.contains('opacity-0')) {
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+      }
+    }
+
+    // --- INITIALIZATION ---
+    window.onload = function() {
+      updateVideoDisplay();
+      selectBrainChannel('audio');
+      inspectWord('acquire');
+    };
+  </script>
+</body>
+</html>
